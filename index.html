@@ -1,230 +1,726 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pratinas Theater Arena</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
-        
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            font-family: 'Cinzel', serif;
-            overflow: hidden;
-            height: 100vh;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRATINAS · Theatron</title>
+  <meta name="description" content="Pratinas – ein kleines griechisches Theater im Netz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --bg-warm: #efe9dc;
+      --surface: #fbf8f2;
+      --ink: #1e1c18;
+      --ink-soft: #575046;
+      --ink-muted: #847b6d;
+      --clay: #a8442a;
+      --clay-soft: #f5e6e0;
+      --bronze: #967438;
+      --line: #ded6c7;
+      --line-strong: #c8bca7;
+      --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-        .container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-        .title {
-            position: absolute;
-            top: 10%;
-            font-size: 4rem;
-            font-weight: 600;
-            color: #f4d03f;
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
-            letter-spacing: 0.3em;
-            z-index: 1000;
-        }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 252, 245, 0.9) 0%, rgba(246, 242, 234, 0) 68%),
+        radial-gradient(circle at 50% 100%, rgba(224, 214, 196, 0.35) 0%, transparent 60%);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .arena {
-            position: relative;
-            width: 600px;
-            height: 400px;
-        }
+    .page {
+      min-height: 100vh;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.4rem;
+    }
 
-        .block {
-            position: absolute;
-            background: linear-gradient(45deg, #8b4513, #a0522d);
-            border: 2px solid #654321;
-            border-radius: 4px;
-            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            opacity: 0;
-            transform: translateY(-100vh);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
+    /* Classical Pediment Top Bar */
+    .epigraph {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
 
-        .block.dropped {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .epigraph::before,
+    .epigraph::after {
+      content: "";
+      flex: 1;
+      max-width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+    }
 
-        .contact-button {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: linear-gradient(45deg, #f4d03f, #f7dc6f);
-            border: 3px solid #d4af37;
-            border-radius: 15px;
-            padding: 15px 30px;
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #8b4513;
-            cursor: pointer;
-            opacity: 0;
-            transition: all 0.5s ease;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-            text-decoration: none;
-            display: inline-block;
-        }
+    /* Main Title */
+    .masthead {
+      text-align: center;
+      margin-top: 0.2rem;
+    }
 
-        .contact-button:hover {
-            background: linear-gradient(45deg, #f7dc6f, #f4d03f);
-            transform: translate(-50%, -50%) scale(1.05);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
-        }
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      letter-spacing: 0.26em;
+      padding-left: 0.26em; /* Optical centering for tracked letters */
+      color: var(--ink);
+      line-height: 1.1;
+    }
 
-        .contact-button.visible {
-            opacity: 1;
-        }
+    .masthead-sub {
+      margin: 0.75rem auto 0;
+      max-width: 48ch;
+      font-size: clamp(1.08rem, 2.1vw, 1.24rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
 
-        .podium {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 40px;
-            background: linear-gradient(45deg, #d4af37, #f4d03f);
-            border: 2px solid #b8860b;
-            border-radius: 8px 8px 0 0;
-        }
-    </style>
+    /* Theater Stage Frame */
+    .theatron-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theatron-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      overflow: visible;
+      user-select: none;
+    }
+
+    /* Architectural SVG elements */
+    .wedge {
+      transition: transform 0.95s cubic-bezier(0.22, 0.9, 0.32, 1), fill 0.45s ease, stroke 0.45s ease, opacity 0.6s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+      cursor: default;
+    }
+
+    .wedge:hover {
+      filter: brightness(0.96);
+    }
+
+    .wedge.creak {
+      transition: transform 0.16s ease-in-out;
+    }
+
+    .wedge.collapsed {
+      transition: transform 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.75s ease;
+    }
+
+    .orchestra-hit {
+      cursor: pointer;
+      transition: fill 0.25s ease;
+    }
+
+    .orchestra-hit:hover {
+      fill: #efe6d4;
+    }
+
+    .arch-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      fill: rgba(112, 102, 88, 0.52);
+      pointer-events: none;
+    }
+
+    /* Caption & Interactive Controls beneath the theater */
+    .stage-caption {
+      min-height: 2.6em;
+      max-width: 54ch;
+      text-align: center;
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      transition: opacity 0.3s ease;
+    }
+
+    .stage-caption strong {
+      color: var(--clay);
+      font-weight: 600;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .quiet-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 0.42rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .quiet-btn:hover {
+      border-color: var(--clay);
+      color: var(--clay);
+      background: rgba(168, 68, 42, 0.04);
+    }
+
+    .quiet-btn.active-wood {
+      border-color: var(--clay);
+      background: var(--clay);
+      color: #fbf8f2;
+    }
+
+    .quiet-btn.active-wood:hover {
+      background: #8f3720;
+      border-color: #8f3720;
+      color: #fbf8f2;
+    }
+
+    /* Chorus Quote Plaque */
+    .chorus-box {
+      width: 100%;
+      max-width: 580px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 0.95rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .chorus-box:hover {
+      background: rgba(222, 214, 199, 0.22);
+    }
+
+    .chorus-quote {
+      margin: 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      transition: opacity 0.25s ease;
+    }
+
+    .chorus-attr {
+      margin-top: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Correspondence / Mail Plaque */
+    .correspondence {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .correspondence-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .correspondence-note {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .mail-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem 0.5rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(30, 28, 24, 0.04);
+      margin-top: 0.15rem;
+    }
+
+    .mail-link {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .mail-link:hover {
+      color: var(--clay);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--bronze);
+      color: var(--ink);
+    }
+
+    .copy-btn.copied {
+      border-color: #3f6b4b;
+      background: #edf5ef;
+      color: #2f573a;
+    }
+
+    /* Minimal Footer */
+    .colophon {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding-top: 0.5rem;
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 1.5rem 1rem 1.5rem;
+        gap: 1.15rem;
+      }
+
+      .epigraph {
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+      }
+
+      .mail-plaque {
+        padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+      }
+
+      .mail-link {
+        font-size: 0.84rem;
+        letter-spacing: 0.05em;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="title">PRATINAS</div>
-        <div class="arena" id="arena">
-            <div class="podium"></div>
-        </div>
-        <a href="mailto:office@pratinas.com" class="contact-button" id="contactButton">Contact Us</a>
-    </div>
+  <main class="page">
+    <div class="epigraph">ΠΡΑΤΙΝΑΣ · PHLEIUS · UM 499 V. CHR.</div>
 
-    <script>
-        class TheaterArena {
-            constructor() {
-                this.arena = document.getElementById('arena');
-                this.contactButton = document.getElementById('contactButton');
-                this.blocks = [];
-                this.currentBlock = 0;
-                this.totalBlocks = 60;
-                this.interval = 200; // 1 second
-                
-                this.createArenaBlocks();
-                this.startAnimation();
-            }
+    <header class="masthead">
+      <h1>PRATINAS</h1>
+      <p class="masthead-sub">
+        Erfinder des Satyrspiels. Fünfzig Stücke geschrieben, einmal gewonnen –
+        und dennoch der Grund, warum Athen endlich aus Stein baute.
+      </p>
+    </header>
 
-            createArenaBlocks() {
-                const arenaWidth = 600;
-                const arenaHeight = 400;
-                const rows = 12;
-                const blocksPerRow = 5;
-                
-                for (let row = 0; row < rows; row++) {
-                    const rowWidth = arenaWidth - (row * 30);
-                    const rowHeight = 25;
-                    const startX = (arenaWidth - rowWidth) / 2;
-                    const y = arenaHeight - (row + 1) * 30;
-                    
-                    for (let i = 0; i < blocksPerRow; i++) {
-                        const block = document.createElement('div');
-                        block.className = 'block';
-                        
-                        const blockWidth = rowWidth / blocksPerRow - 4;
-                        const x = startX + (i * (rowWidth / blocksPerRow)) + 2;
-                        
-                        block.style.width = blockWidth + 'px';
-                        block.style.height = rowHeight + 'px';
-                        block.style.left = x + 'px';
-                        block.style.bottom = (row * 30) + 'px';
-                        
-                        // Add some variation to the blocks
-                        const hue = 25 + Math.random() * 10;
-                        const lightness = 35 + Math.random() * 10;
-                        block.style.background = `linear-gradient(45deg, hsl(${hue}, 60%, ${lightness}%), hsl(${hue}, 60%, ${lightness + 5}%))`;
-                        
-                        this.arena.appendChild(block);
-                        this.blocks.push(block);
-                    }
-                }
-                
-                // Shuffle blocks for random drop order
-                this.shuffleArray(this.blocks);
-            }
+    <section class="theatron-wrap" aria-label="Griechisches Theater des Pratinas">
+      <svg class="theatron-svg" id="theatronSvg" viewBox="0 0 680 348" role="img" aria-label="Architektonischer Grundriss eines antiken griechischen Theaters">
+        <!-- Subtle outer architectural compass arc -->
+        <path d="M 102 248 A 238 238 0 0 1 578 248" fill="none" stroke="#e4dccd" stroke-width="0.9" stroke-dasharray="3 5" />
 
-            shuffleArray(array) {
-                for (let i = array.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [array[i], array[j]] = [array[j], array[i]];
-                }
-            }
+        <!-- Koilon (curved seating tiers generated cleanly via JS) -->
+        <g id="koilonGroup"></g>
 
-            startAnimation() {
-                const dropInterval = setInterval(() => {
-                    if (this.currentBlock < this.blocks.length) {
-                        this.blocks[this.currentBlock].classList.add('dropped');
-                        this.currentBlock++;
-                    } else {
-                        clearInterval(dropInterval);
-                        // Show contact button after arena is complete
-                        setTimeout(() => {
-                            this.contactButton.classList.add('visible');
-                        }, 1000);
-                    }
-                }, this.interval);
-            }
+        <!-- Labels in antique engraving style -->
+        <text x="340" y="21" text-anchor="middle" class="arch-label">ΚΟΙΛΟΝ</text>
+
+        <!-- Orchestra (clickable to hear the chorus) -->
+        <g id="orchestraGroup" class="orchestra-hit" tabindex="0" role="button" aria-label="Den Chor befragen">
+          <circle cx="340" cy="248" r="54" fill="#f7f2e7" stroke="#b9ab93" stroke-width="1.4" />
+          <circle cx="340" cy="248" r="48" fill="none" stroke="#dfd6c5" stroke-width="0.9" />
+          <!-- Thymele (small central altar) -->
+          <circle cx="340" cy="248" r="7.5" fill="#ede4d2" stroke="#967438" stroke-width="1.2" />
+          <circle cx="340" cy="248" r="2.2" fill="#a8442a" />
+          <text x="340" y="281" text-anchor="middle" class="arch-label">ΟΡΧΗΣΤΡΑ</text>
+        </g>
+
+        <!-- Skene (stage wall & Doric colonnade) -->
+        <g id="skeneGroup">
+          <!-- Proskenion base -->
+          <rect x="206" y="308" width="268" height="24" rx="2" fill="#ede6d8" stroke="#b8aa92" stroke-width="1.2" />
+          <!-- Architrave hairline -->
+          <line x1="206" y1="314" x2="474" y2="314" stroke="#c9bea8" stroke-width="0.9" />
+          <!-- Doric column bases (6 columns) -->
+          <g fill="#fbf8f2" stroke="#9d8f78" stroke-width="1.1">
+            <circle cx="226" cy="323" r="4.8" />
+            <circle cx="271.6" cy="323" r="4.8" />
+            <circle cx="317.2" cy="323" r="4.8" />
+            <circle cx="362.8" cy="323" r="4.8" />
+            <circle cx="408.4" cy="323" r="4.8" />
+            <circle cx="454" cy="323" r="4.8" />
+          </g>
+          <!-- Central doorway marker (Porta Regia) -->
+          <rect x="331" y="308" width="18" height="6" fill="#d9ceb8" stroke="#b8aa92" stroke-width="0.9" />
+          <text x="340" y="345" text-anchor="middle" class="arch-label">ΣΚΗΝΗ</text>
+        </g>
+      </svg>
+
+      <div class="stage-caption" id="stageCaption">
+        Steinausführung · Statik unauffällig seit dem bedauerlichen Vorfall der 70.&nbsp;Olympiade.
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="quiet-btn" id="btnTribune">
+          Archiv 499 v. Chr.: Holztribüne testen
+        </button>
+        <button type="button" class="quiet-btn" id="btnChorus">
+          Stimme aus dem Chor
+        </button>
+      </div>
+    </section>
+
+    <section class="chorus-box" id="chorusBox" title="Klicken für eine weitere Stimme aus dem Chor">
+      <p class="chorus-quote" id="chorusQuote">
+        „Die Flöte soll dem Gesang dienen – nicht umgekehrt.“
+      </p>
+      <div class="chorus-attr" id="chorusAttr">
+        Pratinas, Fragment 1 · das einzige, was von fünfzig Stücken übrig blieb
+      </div>
+    </section>
+
+    <section class="correspondence" aria-label="Kontakt">
+      <div class="correspondence-label">Korrespondenz</div>
+      <p class="correspondence-note">
+        Für ernsthafte Anfragen, Dramaturgie und alles dazwischen – ganz ohne Botenläufer:
+      </p>
+      <div class="mail-plaque">
+        <a class="mail-link" id="mailLink" href="#">office [at] pratinas.com</a>
+        <button type="button" class="copy-btn" id="btnCopy" aria-label="E-Mail-Adresse kopieren">
+          Kopieren
+        </button>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      pratinas.com · Gebaut aus Stein (und etwas HTML)
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const koilonGroup = document.getElementById("koilonGroup");
+      const orchestraGroup = document.getElementById("orchestraGroup");
+      const stageCaption = document.getElementById("stageCaption");
+      const btnTribune = document.getElementById("btnTribune");
+      const btnChorus = document.getElementById("btnChorus");
+      const chorusBox = document.getElementById("chorusBox");
+      const chorusQuote = document.getElementById("chorusQuote");
+      const chorusAttr = document.getElementById("chorusAttr");
+      const mailLink = document.getElementById("mailLink");
+      const btnCopy = document.getElementById("btnCopy");
+
+      // Assemble mail address cleanly client-side
+      const user = "office";
+      const domain = "pratinas.com";
+      const address = `${user}@${domain}`;
+      mailLink.href = `mailto:${address}`;
+      mailLink.textContent = address;
+
+      btnCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(address);
+          btnCopy.textContent = "Kopiert ✓";
+          btnCopy.classList.add("copied");
+          setTimeout(() => {
+            btnCopy.textContent = "Kopieren";
+            btnCopy.classList.remove("copied");
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${address}`;
         }
+      });
 
-        // Initialize the theater arena when page loads
-        window.addEventListener('load', () => {
-            new TheaterArena();
+      // Build classical Greek amphitheater tiers (Koilon)
+      const CX = 340;
+      const CY = 248;
+      const TIERS = 6;
+      const SECTORS = 5;
+      const START_DEG = 174;
+      const END_DEG = 366;
+      const AISLE_GAP_DEG = 2.6;
+      const INNER_R = 68;
+      const TIER_THICKNESS = 21;
+      const TIER_GAP = 3.5;
+
+      const stoneFills = ["#efe8da", "#ebe3d3", "#e6decb", "#e1d7c2", "#dcd1ba", "#d6cab1"];
+      const woodFills = ["#cfa576", "#c69968", "#bc8d5b", "#b2814f", "#a77544", "#9c6a3b"];
+
+      const wedges = [];
+
+      function polar(r, deg) {
+        const rad = (deg * Math.PI) / 180;
+        return {
+          x: CX + r * Math.cos(rad),
+          y: CY + r * Math.sin(rad),
+        };
+      }
+
+      function createArcWedgePath(rIn, rOut, a1, a2) {
+        const p1 = polar(rOut, a1);
+        const p2 = polar(rOut, a2);
+        const p3 = polar(rIn, a2);
+        const p4 = polar(rIn, a1);
+        return [
+          `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+          `A ${rOut} ${rOut} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+          `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+          `A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+          "Z",
+        ].join(" ");
+      }
+
+      const totalSpan = END_DEG - START_DEG;
+      const sectorSpan = (totalSpan - AISLE_GAP_DEG * (SECTORS - 1)) / SECTORS;
+
+      for (let t = 0; t < TIERS; t++) {
+        const rIn = INNER_R + t * (TIER_THICKNESS + TIER_GAP);
+        const rOut = rIn + TIER_THICKNESS;
+
+        for (let s = 0; s < SECTORS; s++) {
+          const a1 = START_DEG + s * (sectorSpan + AISLE_GAP_DEG);
+          const a2 = a1 + sectorSpan;
+
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("d", createArcWedgePath(rIn, rOut, a1, a2));
+          path.setAttribute("fill", stoneFills[t]);
+          path.setAttribute("stroke", "#b7aa92");
+          path.setAttribute("stroke-width", "1.05");
+          path.classList.add("wedge");
+
+          const midDeg = (a1 + a2) / 2;
+          const midR = (rIn + rOut) / 2;
+          const midPt = polar(midR, midDeg);
+
+          koilonGroup.appendChild(path);
+          wedges.push({ el: path, tier: t, sector: s, origX: midPt.x, origY: midPt.y });
+        }
+      }
+
+      // 499 BC Wooden Tribune Collapse Easter Egg
+      let mode = "stone"; // "stone" | "collapsing" | "collapsed" | "rebuilding"
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function setCaption(html) {
+        stageCaption.style.opacity = "0";
+        timers.push(
+          setTimeout(() => {
+            stageCaption.innerHTML = html;
+            stageCaption.style.opacity = "1";
+          }, 180)
+        );
+      }
+
+      function triggerCollapse() {
+        clearTimers();
+        mode = "collapsing";
+        btnTribune.disabled = true;
+
+        // 1. Switch to 499 BC timber
+        wedges.forEach((w) => {
+          w.el.setAttribute("fill", woodFills[w.tier]);
+          w.el.setAttribute("stroke", "#7d532b");
+        });
+        setCaption("Athen, 70.&nbsp;Olympiade · Hölzerne <em>Ikria</em> aufgebaut. Der Satyrchor betritt die Orchestra&nbsp;…");
+
+        // 2. Subtle ominous creak
+        timers.push(
+          setTimeout(() => {
+            wedges.forEach((w) => {
+              w.el.classList.add("creak");
+              const jitter = (Math.random() - 0.5) * 4;
+              w.el.style.transform = `translate(${jitter.toFixed(1)}px, 2px) rotate(${(jitter * 0.7).toFixed(1)}deg)`;
+            });
+          }, 820)
+        );
+
+        // 3. Controlled, comedic architectural tumble inward into the Orchestra
+        timers.push(
+          setTimeout(() => {
+            wedges.forEach((w) => {
+              w.el.classList.remove("creak");
+              w.el.classList.add("collapsed");
+              const delay = w.tier * 45 + Math.random() * 140;
+              w.el.style.transitionDelay = `${delay}ms`;
+
+              const targetX = CX + (w.origX - CX) * 0.56 + (Math.random() - 0.5) * 34;
+              const targetY = 232 + (Math.random() - 0.5) * 46;
+              const shiftX = targetX - w.origX;
+              const dropY = Math.max(10, targetY - w.origY);
+              const rot = (Math.random() - 0.5) * 62;
+              w.el.style.transform = `translate(${shiftX.toFixed(1)}px, ${dropY.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+              w.el.style.opacity = "0.86";
+            });
+          }, 1180)
+        );
+
+        // 4. Deadpan historical epilogue
+        timers.push(
+          setTimeout(() => {
+            mode = "collapsed";
+            btnTribune.disabled = false;
+            btnTribune.textContent = "In Stein wiederaufbauen";
+            btnTribune.classList.add("active-wood");
+            setCaption(
+              "<strong>Die Holztribüne gab nach.</strong> Verletzt wurde vor allem das Ego des Aischylos. Athen beschloss daraufhin, künftig aus Stein zu bauen."
+            );
+          }, 2150)
+        );
+      }
+
+      function rebuildStone() {
+        clearTimers();
+        mode = "rebuilding";
+        btnTribune.disabled = true;
+        btnTribune.classList.remove("active-wood");
+
+        wedges.forEach((w) => {
+          w.el.classList.remove("collapsed", "creak");
+          const delay = w.tier * 65 + w.sector * 25;
+          w.el.style.transitionDelay = `${delay}ms`;
+          w.el.style.transform = "translate(0px, 0px) rotate(0deg)";
+          w.el.style.opacity = "1";
+          w.el.setAttribute("fill", stoneFills[w.tier]);
+          w.el.setAttribute("stroke", "#b7aa92");
         });
 
-        // Add some sparkle effects
-        function createSparkle() {
-            const sparkle = document.createElement('div');
-            sparkle.style.position = 'absolute';
-            sparkle.style.width = '4px';
-            sparkle.style.height = '4px';
-            sparkle.style.background = '#f4d03f';
-            sparkle.style.borderRadius = '50%';
-            sparkle.style.left = Math.random() * 100 + 'vw';
-            sparkle.style.top = Math.random() * 100 + 'vh';
-            sparkle.style.opacity = '0';
-            sparkle.style.animation = 'sparkle 2s ease-in-out infinite';
-            sparkle.style.zIndex = '999';
-            
-            document.body.appendChild(sparkle);
-            
-            setTimeout(() => {
-                sparkle.remove();
-            }, 2000);
+        setCaption("Wiederaufbau in attischem Kalkstein&nbsp;…");
+
+        timers.push(
+          setTimeout(() => {
+            wedges.forEach((w) => {
+              w.el.style.transitionDelay = "0ms";
+            });
+            mode = "stone";
+            btnTribune.disabled = false;
+            btnTribune.textContent = "Archiv 499 v. Chr.: Holztribüne testen";
+            setCaption("Steinausführung · Statik unauffällig seit dem bedauerlichen Vorfall der 70.&nbsp;Olympiade.");
+          }, 1150)
+        );
+      }
+
+      btnTribune.addEventListener("click", () => {
+        if (mode === "stone") {
+          triggerCollapse();
+        } else if (mode === "collapsed") {
+          rebuildStone();
         }
+      });
 
-        // Add sparkle animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes sparkle {
-                0%, 100% { opacity: 0; transform: scale(0); }
-                50% { opacity: 1; transform: scale(1); }
-            }
-        `;
-        document.head.appendChild(style);
+      // Understated Chorus Voices
+      const chorusLines = [
+        {
+          quote: "„Die Flöte soll dem Gesang dienen – nicht umgekehrt.“",
+          attr: "Pratinas, Fragment 1 · das einzige, was von fünfzig Stücken übrig blieb",
+        },
+        {
+          quote: "„Nach drei Tragödien braucht jeder vernünftige Mensch ein Satyrspiel.“",
+          attr: "Historisch nicht wörtlich belegt, aber dramaturgisch zwingend",
+        },
+        {
+          quote: "„Fünfzig Stücke, ein Sieg. Überdurchschnittliche Ausdauer, ausbaufähige Jury.“",
+          attr: "Chronik der Großen Dionysien · Athen",
+        },
+        {
+          quote: "„Keine Sorge: Diese Seite ruht auf solidem HTML, nicht auf athenischem Bauholz.“",
+          attr: "Bauaufsicht · 5. Jahrhundert v. Chr.",
+        },
+        {
+          quote: "„Der Chor nimmt heute keine weiteren Manuskripte an. Post bitte direkt an die Loge.“",
+          attr: "Dramaturgie · pratinas.com",
+        },
+      ];
 
-        // Create sparkles periodically
-        setInterval(createSparkle, 500);
-    </script>
+      let chorusIdx = 0;
+
+      function nextChorusLine() {
+        chorusIdx = (chorusIdx + 1) % chorusLines.length;
+        chorusQuote.style.opacity = "0";
+        chorusAttr.style.opacity = "0";
+        setTimeout(() => {
+          chorusQuote.textContent = chorusLines[chorusIdx].quote;
+          chorusAttr.textContent = chorusLines[chorusIdx].attr;
+          chorusQuote.style.opacity = "1";
+          chorusAttr.style.opacity = "1";
+        }, 200);
+      }
+
+      btnChorus.addEventListener("click", nextChorusLine);
+      chorusBox.addEventListener("click", nextChorusLine);
+      orchestraGroup.addEventListener("click", nextChorusLine);
+      orchestraGroup.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextChorusLine();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -7,22 +7,21 @@
   <meta name="description" content="Pratinas – Tragödie und Satyrspiel unter einem Dach.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <style>
+    /* Wes Anderson – Moonrise1 Palette:
+       #F3DF6C (Sunlit Mustard) · #CEAB07 (Antique Ochre) · #D5D5D3 (Overcast Stone) · #24281A (Deep Forest Ink) */
     :root {
-      --bg-base: #f6f2ea;
-      --surface: #fbf8f2;
-      --ink: #1e1c18;
-      --ink-soft: #564f45;
-      --ink-muted: #847b6e;
-      --clay: #a8442a;
-      --bronze: #967438;
-      --line: #dfd7c8;
-      --line-strong: #c8bca7;
+      --m-yellow: #f3df6c;
+      --m-ochre: #ceab07;
+      --m-stone: #d5d5d3;
+      --m-ink: #24281a;
+      --m-paper: #f6f4ee;
+      --bg-base: #f3df6c;
+      --bg-glow: rgba(206, 171, 7, 0.28);
       --font-display: "Cinzel", Georgia, "Times New Roman", serif;
       --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mood-glow: rgba(150, 116, 56, 0.08);
     }
 
     *,
@@ -38,24 +37,34 @@
       min-height: 100%;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse at 50% 28%, var(--mood-glow) 0%, transparent 62%),
-        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.85) 0%, transparent 65%);
-      color: var(--ink);
+        radial-gradient(ellipse at 50% 30%, var(--bg-glow) 0%, transparent 65%);
+      color: var(--m-ink);
       font-family: var(--font-serif);
-      transition: background-color 0.5s ease;
+      transition: background-color 0.35s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    .page {
+    /* Symmetrical Wes Anderson Title-Card Frame */
+    .viewport-frame {
       min-height: 100vh;
-      max-width: 720px;
+      padding: 14px;
+      display: flex;
+    }
+
+    .page {
+      flex: 1;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 2.2rem 1.5rem 2rem;
+      padding: 2rem 1.75rem 1.75rem;
+      border: 2px solid var(--m-ink);
+      outline: 1px solid rgba(36, 40, 26, 0.35);
+      outline-offset: -7px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.2rem;
+      position: relative;
     }
 
     /* Top Epigraph */
@@ -64,11 +73,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.9rem;
       font-family: var(--font-display);
       font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.24em;
-      color: var(--ink-muted);
+      color: var(--m-ink);
       text-transform: uppercase;
     }
 
@@ -76,9 +86,10 @@
     .epigraph::after {
       content: "";
       flex: 1;
-      max-width: 105px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+      max-width: 96px;
+      height: 1.5px;
+      background: var(--m-ink);
+      opacity: 0.55;
     }
 
     /* Title */
@@ -89,12 +100,12 @@
     .masthead h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.3rem, 5.8vw, 3.6rem);
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6vw, 3.7rem);
       letter-spacing: 0.28em;
       padding-left: 0.28em;
-      color: var(--ink);
-      line-height: 1.1;
+      color: var(--m-ink);
+      line-height: 1.08;
     }
 
     /* Mask Stage */
@@ -113,25 +124,25 @@
     }
 
     .mask-svg {
-      width: clamp(220px, 34vw, 272px);
+      width: clamp(228px, 34vw, 276px);
       height: auto;
       display: block;
       overflow: visible;
       user-select: none;
-      filter: drop-shadow(0 12px 24px rgba(30, 26, 20, 0.08));
+      filter: drop-shadow(0 12px 22px rgba(36, 40, 26, 0.2));
     }
 
     #maskTiltGroup {
-      transform-origin: 140px 158px;
+      transform-origin: 140px 156px;
     }
 
     /* Mood Slider */
     .mood-control {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
     .mood-labels {
@@ -139,126 +150,140 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: rgba(36, 40, 26, 0.65);
     }
 
     .mood-end {
       appearance: none;
       background: none;
       border: none;
-      padding: 0.2rem 0.25rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 3px;
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
       color: inherit;
       cursor: pointer;
-      transition: color 0.2s ease;
+      transition: color 0.18s ease, background-color 0.18s ease;
     }
 
-    .mood-end:hover,
+    .mood-end:hover {
+      color: var(--m-ink);
+    }
+
     .mood-end.active {
-      color: var(--ink);
+      background: var(--m-ink);
+      color: var(--m-stone);
     }
 
     .mood-end.active-satyr {
-      color: var(--clay);
+      background: var(--m-ink);
+      color: var(--m-yellow);
     }
 
     .mood-mid-dot {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-base);
+      border: 1.5px solid var(--m-ink);
+      background: transparent;
       padding: 0;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
     .mood-mid-dot:hover {
-      border-color: var(--bronze);
-      background: var(--bronze);
+      background: var(--m-ink);
+      transform: scale(1.15);
     }
 
-    /* Custom Refined Range Slider */
+    /* High-Contrast Wes Anderson Slider */
     .mood-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, #75726d 0%, #c8bca7 50%, #b4573b 100%);
+      height: 4px;
+      background: var(--m-ink);
       border-radius: 999px;
       outline: none;
       cursor: pointer;
-      margin: 0.35rem 0;
+      margin: 0.4rem 0;
     }
 
     .mood-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      box-shadow: 0 2px 6px rgba(30, 28, 24, 0.18);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      background: var(--m-ochre);
+      border: 3px solid var(--m-ink);
+      box-shadow: 0 2px 6px rgba(36, 40, 26, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .mood-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-      border-color: var(--clay);
+      transform: scale(1.14);
+      background: var(--m-yellow);
     }
 
     .mood-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      box-shadow: 0 2px 6px rgba(30, 28, 24, 0.18);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      background: var(--m-ochre);
+      border: 3px solid var(--m-ink);
+      box-shadow: 0 2px 6px rgba(36, 40, 26, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .mood-slider::-moz-range-thumb:hover {
-      transform: scale(1.12);
-      border-color: var(--clay);
+      transform: scale(1.14);
+      background: var(--m-yellow);
     }
 
     /* Dynamic Stage Line */
     .stage-copy {
       width: 100%;
-      max-width: 540px;
-      min-height: 5.4rem;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 1rem 1rem;
+      max-width: 560px;
+      min-height: 5.8rem;
+      border-top: 2px solid var(--m-ink);
+      border-bottom: 2px solid var(--m-ink);
+      padding: 0.95rem 1rem;
       text-align: center;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.42rem;
     }
 
     .stage-register {
+      display: inline-block;
+      padding: 0.16rem 0.65rem;
+      background: var(--m-ink);
+      color: var(--m-yellow);
       font-family: var(--font-display);
       font-size: 0.68rem;
-      letter-spacing: 0.22em;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--bronze);
-      transition: opacity 0.2s ease, color 0.3s ease;
+      border-radius: 2px;
+      transition: opacity 0.18s ease, color 0.3s ease;
     }
 
     .stage-quote {
       margin: 0;
-      font-size: clamp(1.12rem, 2.2vw, 1.28rem);
+      font-size: clamp(1.16rem, 2.25vw, 1.34rem);
+      font-weight: 500;
       font-style: italic;
-      line-height: 1.45;
-      color: var(--ink);
-      transition: opacity 0.2s ease;
+      line-height: 1.42;
+      color: var(--m-ink);
+      transition: opacity 0.18s ease;
     }
 
     /* Correspondence */
@@ -267,65 +292,68 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .correspondence-note {
       margin: 0;
       min-height: 1.5em;
-      font-size: 1.02rem;
-      color: var(--ink-soft);
-      transition: opacity 0.2s ease;
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--m-ink);
+      transition: opacity 0.18s ease;
     }
 
     .mail-plaque {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.48rem 0.62rem 0.48rem 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
+      gap: 0.7rem;
+      padding: 0.52rem 0.6rem 0.52rem 1.25rem;
+      background: var(--m-ink);
+      border: 2px solid var(--m-ink);
       border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(30, 28, 24, 0.04);
-      margin-top: 0.15rem;
+      box-shadow: 0 5px 14px rgba(36, 40, 26, 0.2);
+      margin-top: 0.1rem;
     }
 
     .mail-link {
       font-family: var(--font-display);
       font-size: 0.94rem;
-      letter-spacing: 0.08em;
-      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--m-yellow);
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition: color 0.18s ease;
     }
 
     .mail-link:hover {
-      color: var(--clay);
+      color: #ffffff;
     }
 
     .copy-btn {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--bg-base);
-      color: var(--ink-soft);
+      border: 1.5px solid var(--m-ochre);
+      background: var(--m-ochre);
+      color: var(--m-ink);
       border-radius: 999px;
-      padding: 0.28rem 0.72rem;
+      padding: 0.3rem 0.78rem;
       font-family: var(--font-sans);
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .copy-btn:hover {
-      border-color: var(--bronze);
-      color: var(--ink);
+      background: var(--m-yellow);
+      border-color: var(--m-yellow);
     }
 
     .copy-btn.copied {
-      border-color: #3f6b4b;
-      background: #edf5ef;
-      color: #2f573a;
+      background: var(--m-stone);
+      border-color: var(--m-stone);
+      color: var(--m-ink);
     }
 
     .colophon {
@@ -333,181 +361,190 @@
       text-align: center;
       font-family: var(--font-sans);
       font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding-top: 0.4rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(36, 40, 26, 0.68);
+      padding-top: 0.3rem;
     }
 
     @media (max-width: 520px) {
+      .viewport-frame {
+        padding: 8px;
+      }
+
       .page {
-        padding: 1.6rem 1rem 1.4rem;
-        gap: 1rem;
+        padding: 1.4rem 1rem 1.3rem;
+        gap: 0.95rem;
       }
 
       .epigraph {
-        font-size: 0.64rem;
+        font-size: 0.62rem;
         letter-spacing: 0.16em;
       }
 
       .stage-copy {
-        min-height: 6.2rem;
+        min-height: 6.5rem;
       }
 
       .mail-link {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         letter-spacing: 0.05em;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <div class="epigraph">ΠΡΑΤΙΝΑΣ · PHLEIUS · UM 499 V. CHR.</div>
+  <div class="viewport-frame">
+    <main class="page">
+      <div class="epigraph">ΠΡΑΤΙΝΑΣ · PHLEIUS · UM 499 V. CHR.</div>
 
-    <header class="masthead">
-      <h1>PRATINAS</h1>
-    </header>
+      <header class="masthead">
+        <h1>PRATINAS</h1>
+      </header>
 
-    <section class="mask-stage" aria-label="Interaktive antike Theatermaske">
-      <div class="mask-btn-wrap" id="maskClickTarget" tabindex="0" role="button" aria-label="Ausdruck der Maske wechseln" title="Klicken oder Regler ziehen">
-        <svg class="mask-svg" viewBox="0 0 280 306" role="img" aria-label="Antike griechische Theatermaske">
-          <defs>
-            <radialGradient id="maskMarble" cx="46%" cy="34%" r="64%">
-              <stop offset="0%" stop-color="#fdfaf3" />
-              <stop offset="68%" stop-color="#efe6d6" />
-              <stop offset="100%" stop-color="#dfd3be" />
-            </radialGradient>
-            <linearGradient id="hairTone" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#d7c9b1" />
-              <stop offset="100%" stop-color="#c3b297" />
-            </linearGradient>
-          </defs>
+      <section class="mask-stage" aria-label="Interaktive antike Theatermaske">
+        <div class="mask-btn-wrap" id="maskClickTarget" tabindex="0" role="button" aria-label="Ausdruck der Maske wechseln" title="Klicken oder Regler ziehen">
+          <svg class="mask-svg" viewBox="0 0 280 306" role="img" aria-label="Antike griechische Theatermaske">
+            <defs>
+              <radialGradient id="maskStone" cx="44%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#f5f5f2" />
+                <stop offset="65%" stop-color="#d5d5d3" />
+                <stop offset="100%" stop-color="#b8b9b5" />
+              </radialGradient>
+              <linearGradient id="hairGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f3df6c" />
+                <stop offset="100%" stop-color="#ceab07" />
+              </linearGradient>
+            </defs>
 
-          <!-- Delicate architectural medallion ring -->
-          <circle cx="140" cy="156" r="126" fill="none" stroke="#e4dccd" stroke-width="1" />
-          <circle cx="140" cy="156" r="120" fill="none" stroke="#eae3d6" stroke-width="0.8" stroke-dasharray="2 5" />
-          <line x1="140" y1="24" x2="140" y2="33" stroke="#cbbda6" stroke-width="1" />
-          <line x1="140" y1="279" x2="140" y2="288" stroke="#cbbda6" stroke-width="1" />
-          <line x1="8" y1="156" x2="17" y2="156" stroke="#cbbda6" stroke-width="1" />
-          <line x1="263" y1="156" x2="272" y2="156" stroke="#cbbda6" stroke-width="1" />
+            <!-- High-Contrast Deep Forest-Charcoal Medallion Stage -->
+            <circle cx="140" cy="156" r="130" fill="#24281a" />
+            <circle cx="140" cy="156" r="122" fill="none" stroke="#ceab07" stroke-width="1.6" />
+            <circle cx="140" cy="156" r="115" fill="none" stroke="rgba(243, 223, 108, 0.35)" stroke-width="0.9" stroke-dasharray="2 5" />
+            <line x1="140" y1="26" x2="140" y2="36" stroke="#f3df6c" stroke-width="1.4" />
+            <line x1="140" y1="276" x2="140" y2="286" stroke="#f3df6c" stroke-width="1.4" />
+            <line x1="10" y1="156" x2="20" y2="156" stroke="#f3df6c" stroke-width="1.4" />
+            <line x1="260" y1="156" x2="270" y2="156" stroke="#f3df6c" stroke-width="1.4" />
 
-          <g id="maskTiltGroup">
-            <!-- Subtle Satyr ear-tips (appear gently toward Satyrspiel) -->
-            <g id="satyrEars" opacity="0">
-              <path d="M 60 132 C 47 126, 38 117, 36 112 C 43 119, 48 134, 58 148 Z" fill="#e5d8c3" stroke="#6c6051" stroke-width="1.2" stroke-linejoin="round" />
-              <path d="M 220 132 C 233 126, 242 117, 244 112 C 237 119, 232 134, 222 148 Z" fill="#e5d8c3" stroke="#6c6051" stroke-width="1.2" stroke-linejoin="round" />
+            <g id="maskTiltGroup">
+              <!-- Subtle Satyr ear-tips (appear gently toward Satyrspiel) -->
+              <g id="satyrEars" opacity="0">
+                <path d="M 60 132 C 47 126, 38 117, 36 112 C 43 119, 48 134, 58 148 Z" fill="#ceab07" stroke="#24281a" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M 220 132 C 233 126, 242 117, 244 112 C 237 119, 232 134, 222 148 Z" fill="#ceab07" stroke="#24281a" stroke-width="1.4" stroke-linejoin="round" />
+              </g>
+
+              <!-- Classical Hair Crown in bold Moonrise Ochre/Yellow -->
+              <path d="M 55 144 C 48 96, 76 48, 140 44 C 204 48, 232 96, 225 144 C 218 124, 212 106, 200 94 C 186 82, 165 78, 140 78 C 115 78, 94 82, 80 94 C 68 106, 62 124, 55 144 Z" fill="url(#hairGold)" stroke="#24281a" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- Sculpted hair wave engravings -->
+              <path d="M 74 95 C 88 72, 114 62, 140 62 C 166 62, 192 72, 206 95" fill="none" stroke="#24281a" stroke-width="1.1" opacity="0.45" />
+              <path d="M 64 114 C 76 88, 104 72, 140 71 C 176 72, 204 88, 216 114" fill="none" stroke="#24281a" stroke-width="1" opacity="0.35" />
+
+              <!-- Dionysian Wreath Leaves -->
+              <g id="wreathGroup" stroke="#24281a" stroke-width="1.1" fill="#f3df6c">
+                <path d="M 140 52 C 134 58, 134 65, 140 69 C 146 65, 146 58, 140 52 Z" />
+                <path d="M 117 58 C 113 64, 115 70, 122 72 C 126 67, 124 60, 117 58 Z" />
+                <path d="M 163 58 C 156 60, 154 67, 158 72 C 165 70, 167 64, 163 58 Z" />
+                <path d="M 95 68 C 93 74, 96 80, 103 80 C 106 75, 102 68, 95 68 Z" />
+                <path d="M 185 68 C 178 68, 174 75, 177 80 C 184 80, 187 74, 185 68 Z" />
+              </g>
+
+              <!-- Main Sculpted Stone Face Contour (pops cleanly off #24281A!) -->
+              <path d="M 140 76 C 186 76, 214 102, 214 146 C 214 202, 190 256, 140 266 C 90 256, 66 202, 66 146 C 66 102, 94 76, 140 76 Z" fill="url(#maskStone)" stroke="#24281a" stroke-width="2" />
+
+              <!-- Inner sculptural rim & cheekbone contours -->
+              <path d="M 73 150 C 74 200, 96 247, 140 257 C 184 247, 206 200, 207 150" fill="none" stroke="rgba(36, 40, 26, 0.22)" stroke-width="1.1" />
+              <path d="M 80 176 C 88 188, 97 195, 105 198" fill="none" stroke="rgba(36, 40, 26, 0.25)" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M 200 176 C 192 188, 183 195, 175 198" fill="none" stroke="rgba(36, 40, 26, 0.25)" stroke-width="1.1" stroke-linecap="round" />
+
+              <!-- Tragic forehead furrows -->
+              <g id="tragicFurrows" stroke="#24281a" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0">
+                <path d="M 134 104 C 135 110, 134 114, 133 118" />
+                <path d="M 146 104 C 145 110, 146 114, 147 118" />
+                <path d="M 122 97 Q 140 93 158 97" opacity="0.6" />
+              </g>
+
+              <!-- Classical Eyebrows (animated via JS) -->
+              <path id="browLeft" d="M 81 114 Q 103 109 125 113" fill="none" stroke="#24281a" stroke-width="2.8" stroke-linecap="round" />
+              <path id="browRight" d="M 155 113 Q 177 109 199 114" fill="none" stroke="#24281a" stroke-width="2.8" stroke-linecap="round" />
+
+              <!-- Upper Eyelid Creases -->
+              <path d="M 83 130 Q 103 121 123 130" fill="none" stroke="rgba(36, 40, 26, 0.55)" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M 157 130 Q 177 121 197 130" fill="none" stroke="rgba(36, 40, 26, 0.55)" stroke-width="1.1" stroke-linecap="round" />
+
+              <!-- Hollow Carved Almond Eyes -->
+              <path id="eyeLeft" d="M 85 137 Q 103 127 121 137 Q 103 146 85 137 Z" fill="#24281a" stroke="#24281a" stroke-width="1.2" />
+              <path id="eyeRight" d="M 159 137 Q 177 127 195 137 Q 177 146 159 137 Z" fill="#24281a" stroke="#24281a" stroke-width="1.2" />
+
+              <!-- Subtle Laugh Crinkles -->
+              <g id="smileCrinkles" stroke="#24281a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0">
+                <path d="M 80 137 L 74 134" />
+                <path d="M 80 140 L 75 141" />
+                <path d="M 200 137 L 206 134" />
+                <path d="M 200 140 L 205 141" />
+              </g>
+
+              <!-- Sculpted Classical Greek Nose -->
+              <path d="M 136 122 L 134 166 C 134 172, 137 175, 140 175 C 143 175, 146 172, 146 166 L 144 122" fill="none" stroke="rgba(36, 40, 26, 0.68)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 129 170 C 132 174, 136 175, 140 175 C 144 175, 148 174, 151 170" fill="none" stroke="rgba(36, 40, 26, 0.55)" stroke-width="1.2" stroke-linecap="round" />
+
+              <!-- Sculpted Ochre Lip Rim + Carved Hollow Mouth -->
+              <path id="mouthLip" d="M 113 207 Q 140 205 167 207 Q 140 212 113 207 Z" fill="none" stroke="#ceab07" stroke-width="5.5" stroke-linejoin="round" />
+              <path id="mouthHollow" d="M 113 207 Q 140 205 167 207 Q 140 212 113 207 Z" fill="#24281a" stroke="#24281a" stroke-width="1.4" stroke-linejoin="round" />
+
+              <!-- Chin dimple shadow -->
+              <path d="M 131 244 Q 140 248 149 244" fill="none" stroke="rgba(36, 40, 26, 0.38)" stroke-width="1.2" stroke-linecap="round" />
             </g>
-
-            <!-- Classical Hair Crown (Onkos / sculptural framing locks) -->
-            <path d="M 55 144 C 48 96, 76 48, 140 44 C 204 48, 232 96, 225 144 C 218 124, 212 106, 200 94 C 186 82, 165 78, 140 78 C 115 78, 94 82, 80 94 C 68 106, 62 124, 55 144 Z" fill="url(#hairTone)" stroke="#5b5043" stroke-width="1.35" stroke-linejoin="round" />
-
-            <!-- Sculpted hair wave engravings -->
-            <path d="M 74 95 C 88 72, 114 62, 140 62 C 166 62, 192 72, 206 95" fill="none" stroke="#8b7d69" stroke-width="1" />
-            <path d="M 64 114 C 76 88, 104 72, 140 71 C 176 72, 204 88, 216 114" fill="none" stroke="#9b8d78" stroke-width="0.9" />
-
-            <!-- Delicate Ivy / Wreath accent on brow -->
-            <g id="wreathGroup" stroke="#7d6236" stroke-width="1" fill="#c7ab73" opacity="0.88">
-              <path d="M 140 54 C 134 59, 134 66, 140 69 C 146 66, 146 59, 140 54 Z" />
-              <path d="M 118 59 C 114 65, 116 71, 123 72 C 127 67, 125 61, 118 59 Z" />
-              <path d="M 162 59 C 155 61, 153 67, 157 72 C 164 71, 166 65, 162 59 Z" />
-              <path d="M 96 69 C 94 75, 97 80, 104 80 C 107 75, 103 69, 96 69 Z" />
-              <path d="M 184 69 C 177 69, 173 75, 176 80 C 183 80, 186 75, 184 69 Z" />
-            </g>
-
-            <!-- Main Sculpted Face Contour -->
-            <path d="M 140 76 C 186 76, 214 102, 214 146 C 214 202, 190 256, 140 266 C 90 256, 66 202, 66 146 C 66 102, 94 76, 140 76 Z" fill="url(#maskMarble)" stroke="#4a4238" stroke-width="1.5" />
-
-            <!-- Subtle inner sculptural rim & cheekbone contours -->
-            <path d="M 73 150 C 74 200, 96 247, 140 257 C 184 247, 206 200, 207 150" fill="none" stroke="rgba(130, 117, 98, 0.35)" stroke-width="1" />
-            <path d="M 80 176 C 88 188, 97 195, 105 198" fill="none" stroke="rgba(130, 117, 98, 0.28)" stroke-width="1" stroke-linecap="round" />
-            <path d="M 200 176 C 192 188, 183 195, 175 198" fill="none" stroke="rgba(130, 117, 98, 0.28)" stroke-width="1" stroke-linecap="round" />
-
-            <!-- Tragic forehead furrows (visible toward Tragedy) -->
-            <g id="tragicFurrows" stroke="#857866" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0">
-              <path d="M 134 104 C 135 110, 134 114, 133 118" />
-              <path d="M 146 104 C 145 110, 146 114, 147 118" />
-              <path d="M 122 97 Q 140 93 158 97" opacity="0.65" />
-            </g>
-
-            <!-- Classical Eyebrows (animated via JS) -->
-            <path id="browLeft" d="M 81 114 Q 103 109 125 113" fill="none" stroke="#3c352d" stroke-width="2.4" stroke-linecap="round" />
-            <path id="browRight" d="M 155 113 Q 177 109 199 114" fill="none" stroke="#3c352d" stroke-width="2.4" stroke-linecap="round" />
-
-            <!-- Upper Eyelid Creases -->
-            <path d="M 83 130 Q 103 121 123 130" fill="none" stroke="#8a7d6b" stroke-width="1" stroke-linecap="round" />
-            <path d="M 157 130 Q 177 121 197 130" fill="none" stroke="#8a7d6b" stroke-width="1" stroke-linecap="round" />
-
-            <!-- Hollow Carved Almond Eyes -->
-            <path id="eyeLeft" d="M 85 137 Q 103 127 121 137 Q 103 146 85 137 Z" fill="#231f1b" stroke="#4a4238" stroke-width="1.1" />
-            <path id="eyeRight" d="M 159 137 Q 177 127 195 137 Q 177 146 159 137 Z" fill="#231f1b" stroke="#4a4238" stroke-width="1.1" />
-
-            <!-- Subtle Laugh Crinkles at Outer Eye Corners (appear toward Satyrspiel) -->
-            <g id="smileCrinkles" stroke="#857866" stroke-width="1" stroke-linecap="round" fill="none" opacity="0">
-              <path d="M 80 137 L 74 134" />
-              <path d="M 80 140 L 75 141" />
-              <path d="M 200 137 L 206 134" />
-              <path d="M 200 140 L 205 141" />
-            </g>
-
-            <!-- Sculpted Classical Greek Nose -->
-            <path d="M 136 122 L 134 166 C 134 172, 137 175, 140 175 C 143 175, 146 172, 146 166 L 144 122" fill="none" stroke="#7c705f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M 129 170 C 132 174, 136 175, 140 175 C 144 175, 148 174, 151 170" fill="none" stroke="#8c806e" stroke-width="1.1" stroke-linecap="round" />
-
-            <!-- Sculpted Outer Lip Halo + Carved Hollow Mouth (animated via JS) -->
-            <path id="mouthLip" d="M 113 207 Q 140 205 167 207 Q 140 212 113 207 Z" fill="none" stroke="#c7b8a0" stroke-width="5.5" stroke-linejoin="round" />
-            <path id="mouthHollow" d="M 113 207 Q 140 205 167 207 Q 140 212 113 207 Z" fill="#231f1b" stroke="#4a4238" stroke-width="1.2" stroke-linejoin="round" />
-
-            <!-- Subtle chin dimple shadow -->
-            <path d="M 131 244 Q 140 248 149 244" fill="none" stroke="rgba(124, 112, 95, 0.4)" stroke-width="1.1" stroke-linecap="round" />
-          </g>
-        </svg>
-      </div>
-
-      <!-- Mood Slider -->
-      <div class="mood-control">
-        <div class="mood-labels">
-          <button type="button" class="mood-end" id="btnTragedy">Tragödie</button>
-          <button type="button" class="mood-mid-dot" id="btnNeutral" title="Ausgewogen (Mitte)" aria-label="Ausgewogen"></button>
-          <button type="button" class="mood-end" id="btnSatyr">Satyrspiel</button>
+          </svg>
         </div>
-        <input
-          type="range"
-          id="moodSlider"
-          class="mood-slider"
-          min="0"
-          max="100"
-          step="1"
-          value="50"
-          aria-label="Stimmung zwischen Tragödie und Satyrspiel"
-        >
-      </div>
 
-      <!-- Dynamic Stage Copy -->
-      <div class="stage-copy" aria-live="polite">
-        <div class="stage-register" id="stageRegister">PRATINAS · PHLEIUS &amp; ATHEN</div>
-        <p class="stage-quote" id="stageQuote">
-          „Erfinder des Satyrspiels – jenes wohltuenden Nachspiels, das nach drei Tragödien die Stimmung rettet.“
+        <!-- Mood Slider -->
+        <div class="mood-control">
+          <div class="mood-labels">
+            <button type="button" class="mood-end" id="btnTragedy">Tragödie</button>
+            <button type="button" class="mood-mid-dot" id="btnNeutral" title="Ausgewogen (Mitte)" aria-label="Ausgewogen"></button>
+            <button type="button" class="mood-end" id="btnSatyr">Satyrspiel</button>
+          </div>
+          <input
+            type="range"
+            id="moodSlider"
+            class="mood-slider"
+            min="0"
+            max="100"
+            step="1"
+            value="50"
+            aria-label="Stimmung zwischen Tragödie und Satyrspiel"
+          >
+        </div>
+
+        <!-- Dynamic Stage Copy -->
+        <div class="stage-copy" aria-live="polite">
+          <div class="stage-register" id="stageRegister">PRATINAS · PHLEIUS &amp; ATHEN</div>
+          <p class="stage-quote" id="stageQuote">
+            „Erfinder des Satyrspiels – jenes wohltuenden Nachspiels, das nach drei Tragödien die Stimmung rettet.“
+          </p>
+        </div>
+      </section>
+
+      <!-- Correspondence -->
+      <section class="correspondence" aria-label="Kontakt">
+        <p class="correspondence-note" id="mailHint">
+          Für ernsthafte Anfragen, Dramaturgie und alles dazwischen:
         </p>
-      </div>
-    </section>
+        <div class="mail-plaque">
+          <a class="mail-link" id="mailLink" href="#">office [at] pratinas.com</a>
+          <button type="button" class="copy-btn" id="btnCopy" aria-label="E-Mail-Adresse kopieren">
+            Kopieren
+          </button>
+        </div>
+      </section>
 
-    <!-- Correspondence -->
-    <section class="correspondence" aria-label="Kontakt">
-      <p class="correspondence-note" id="mailHint">
-        Für ernsthafte Anfragen, Dramaturgie und alles dazwischen:
-      </p>
-      <div class="mail-plaque">
-        <a class="mail-link" id="mailLink" href="#">office [at] pratinas.com</a>
-        <button type="button" class="copy-btn" id="btnCopy" aria-label="E-Mail-Adresse kopieren">
-          Kopieren
-        </button>
-      </div>
-    </section>
-
-    <footer class="colophon">
-      pratinas.com · Tragödie und Satyrspiel unter einem Dach
-    </footer>
-  </main>
+      <footer class="colophon">
+        pratinas.com · Tragödie und Satyrspiel unter einem Dach
+      </footer>
+    </main>
+  </div>
 
   <script>
     (() => {
@@ -555,49 +592,45 @@
         }
       });
 
-      // Five restrained, historically grounded registers
       const STAGES = [
         {
           register: "AKT I · TRAGÖDIE",
           quote: "„Fünfzig Stücke geschrieben, nur ein einziger Sieg. Die Götter schweigen, die Jury leider auch.“",
           hint: "Schreiben Sie, bevor das Schicksal es für Sie tut:",
-          accent: "#6e685f",
+          badgeText: "#d5d5d3",
         },
         {
           register: "AKT II · ERNST DER LAGE",
           quote: "„499 v. Chr. brach während der Aufführung die Holztribüne ein. Immerhin: Danach baute Athen aus Stein.“",
           hint: "Für gewichtige Anfragen und statische Gutachten:",
-          accent: "#7e705c",
+          badgeText: "#e6e2be",
         },
         {
           register: "PRATINAS · PHLEIUS & ATHEN",
           quote: "„Erfinder des Satyrspiels – jenes wohltuenden Nachspiels, das nach drei Tragödien die Stimmung rettet.“",
           hint: "Für ernsthafte Anfragen, Dramaturgie und alles dazwischen:",
-          accent: "#967438",
+          badgeText: "#f3df6c",
         },
         {
           register: "ZWISCHENSPIEL · CHOR",
           quote: "„Die Flöte soll dem Gesang dienen, nicht umgekehrt. (Einziger erhaltener Satz – offenbar ein Reizthema.)“",
           hint: "Nachrichten gerne direkt an die Loge – Flötenspieler bitte voranmelden:",
-          accent: "#a55e34",
+          badgeText: "#f3df6c",
         },
         {
           register: "AKT IV · SATYRSPIEL",
           quote: "„Drei Tragödien sind überstanden. Ab hier übernimmt der Satyrchor – auf eigene Gefahr.“",
           hint: "Post an die Kanzlei – ganz ohne Botenläufer aus Athen:",
-          accent: "#a8442a",
+          badgeText: "#f3df6c",
         },
       ];
 
-      // Piecewise linear interpolation helper for 3 keyframes (t=0, t=0.5, t=1)
       function lerp(a, b, u) {
         return a + (b - a) * u;
       }
 
       function interp3(v0, vMid, v1, t) {
-        if (t <= 0.5) {
-          return lerp(v0, vMid, t * 2);
-        }
+        if (t <= 0.5) return lerp(v0, vMid, t * 2);
         return lerp(vMid, v1, (t - 0.5) * 2);
       }
 
@@ -611,11 +644,11 @@
       function applyMood(value0to100) {
         const t = clamp01(value0to100 / 100);
 
-        // 1. Subtle aristocratic head tilt (-2.2° tragic droop -> 0° poised -> +2.4° wry tilt)
-        const tilt = interp3(-2.2, 0, 2.4, t);
+        // 1. Subtle head tilt
+        const tilt = interp3(-2.4, 0, 2.6, t);
         maskTiltGroup.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
 
-        // 2. Eyebrows (tragic anguish -> calm classical arch -> playful asymmetrical satyr brow)
+        // 2. Eyebrows
         const bL1 = interp3(122, 114, 113, t);
         const bLC = interp3(116, 108.5, 101, t);
         const bL2 = interp3(105, 113, 110, t);
@@ -626,7 +659,7 @@
         const bR2 = interp3(122, 114, 108, t);
         browRight.setAttribute("d", `M 155 ${bR1.toFixed(1)} Q 177 ${bRC.toFixed(1)} 199 ${bR2.toFixed(1)}`);
 
-        // 3. Subtle lower eyelid lift (Duchenne smile warmth at Satyrspiel, heavier droop at Tragedy)
+        // 3. Eyelids
         const eyeBottom = interp3(147.5, 146, 143.2, t);
         const eyeTop = interp3(128.5, 127, 126.5, t);
         eyeLeft.setAttribute(
@@ -638,7 +671,7 @@
           `M 159 137 Q 177 ${eyeTop.toFixed(1)} 195 137 Q 177 ${eyeBottom.toFixed(1)} 159 137 Z`
         );
 
-        // 4. Sculpted Mouth Aperture (smoothly morphed across identical topology)
+        // 4. Sculpted Mouth Aperture
         const mX1 = interp3(103, 113, 100, t);
         const mX2 = 280 - mX1;
         const mCornerY = interp3(220, 207, 198, t);
@@ -648,7 +681,7 @@
         mouthLip.setAttribute("d", mouthPath);
         mouthHollow.setAttribute("d", mouthPath);
 
-        // 5. Micro-details: tragic brow furrows, smile crinkles, subtle satyr ear-tips
+        // 5. Micro-details
         const furrowAlpha = clamp01((0.42 - t) / 0.35);
         tragicFurrows.setAttribute("opacity", furrowAlpha.toFixed(2));
 
@@ -660,23 +693,23 @@
         const earSlide = (1 - earAlpha) * 4;
         satyrEars.setAttribute("transform", `translate(0, ${earSlide.toFixed(1)})`);
 
-        // 6. Subtle ambient background warmth
-        const r = Math.round(interp3(242, 246, 248, t));
-        const g = Math.round(interp3(240, 242, 240, t));
-        const b = Math.round(interp3(235, 234, 228, t));
+        // 6. Moonrise1 Palette Shift across Mood:
+        //    Tragedy (0): #D5D5D3 (213, 213, 211)
+        //    Neutral (0.5): #F3DF6C (243, 223, 108)
+        //    Satyrspiel (1): Warm sunlit ochre-yellow (236, 205, 62)
+        const r = Math.round(interp3(213, 243, 236, t));
+        const g = Math.round(interp3(213, 223, 205, t));
+        const b = Math.round(interp3(211, 108, 62, t));
         document.documentElement.style.setProperty("--bg-base", `rgb(${r}, ${g}, ${b})`);
 
-        const glowColor =
-          t < 0.45
-            ? `rgba(110, 106, 98, ${(0.06 + (0.45 - t) * 0.1).toFixed(3)})`
-            : `rgba(168, 68, 42, ${(0.05 + (t - 0.45) * 0.12).toFixed(3)})`;
-        document.documentElement.style.setProperty("--mood-glow", glowColor);
+        const glowAlpha = interp3(0.08, 0.22, 0.38, t);
+        document.documentElement.style.setProperty("--bg-glow", `rgba(206, 171, 7, ${glowAlpha.toFixed(2)})`);
 
         // Label emphasis
         btnTragedy.classList.toggle("active", t < 0.35);
         btnSatyr.classList.toggle("active-satyr", t > 0.65);
 
-        // 7. Crossfade stage copy when crossing into a new register
+        // 7. Crossfade stage copy
         const stageIdx =
           value0to100 < 20 ? 0 : value0to100 < 40 ? 1 : value0to100 <= 60 ? 2 : value0to100 <= 80 ? 3 : 4;
 
@@ -691,7 +724,7 @@
 
           copyTimer = setTimeout(() => {
             stageRegister.textContent = next.register;
-            stageRegister.style.color = next.accent;
+            stageRegister.style.color = next.badgeText;
             stageQuote.textContent = next.quote;
             mailHint.textContent = next.hint;
 
@@ -702,7 +735,6 @@
         }
       }
 
-      // Smooth animated transition when clicking end labels or the mask itself
       let animFrame = null;
       function animateTo(targetVal) {
         if (animFrame) cancelAnimationFrame(animFrame);
@@ -737,7 +769,6 @@
       btnNeutral.addEventListener("click", () => animateTo(50));
       btnSatyr.addEventListener("click", () => animateTo(96));
 
-      // Clicking the mask cycles cleanly: Mitte -> Satyrspiel -> Tragödie -> Mitte
       function cycleMask() {
         const cur = Number(moodSlider.value);
         if (cur >= 35 && cur <= 65) animateTo(96);
@@ -753,7 +784,6 @@
         }
       });
 
-      // Initialize at poised classical midpoint
       applyMood(50);
     })();
   </script>
